@@ -124,3 +124,6 @@ Screenshot:
 | 2026-12-12 | 3 | Customer API C1–C13 in Swagger | Pass | Mehreen |
 
 | 2026-12-12 | 3 | Customer list, detail and form screens U1–U12 on phone | Pass | Mehreen |
+
+| 2026-12-12 | 3 | StockService database tests (transactions, rollback) | 11/11 pass | Mehreen |
+| 2026-12-12 | 3 | Stock in/out K1–K10 (Swagger, SSMS, phone) | Pass | Mehreen |

@@ -3,8 +3,10 @@
 // One screen for both ADD (no id) and EDIT (id passed from the list).
 // Checks the input on the phone first (name required, price > 0, stock >= 0),
 // then shows any errors the server sends back next to the right field.
+// UPDATED in Sprint 3: "Stock in / out" button, and stock refreshes when you come back.
 
-import React, { useEffect, useLayoutEffect, useState } from 'react';
+import React, { useCallback, useEffect, useLayoutEffect, useState } from 'react';
+import { useFocusEffect } from '@react-navigation/native';
 import {
   ActivityIndicator,
   Alert,
@@ -81,6 +83,23 @@ export default function ProductFormScreen({ route, navigation }) {
       cancelled = true;
     };
   }, [id, isEdit]);
+
+  // EDIT: when you come back from the Stock screen, refresh ONLY the stock number,
+  // so any unsaved changes in the other boxes are kept.
+  useFocusEffect(
+    useCallback(() => {
+      if (!isEdit || loading) return;
+      let cancelled = false;
+      getProduct(id)
+        .then((p) => {
+          if (!cancelled) setForm((previous) => ({ ...previous, stockQty: String(p.stockQty) }));
+        })
+        .catch(() => {});
+      return () => {
+        cancelled = true;
+      };
+    }, [id, isEdit, loading])
+  );
 
   // Returns a function that updates one field, e.g. setField('name')("Atta")
   const setField = (field) => (value) => {
@@ -224,7 +243,12 @@ export default function ProductFormScreen({ route, navigation }) {
             <Text style={styles.stockValue}>
               {form.stockQty} {form.unit}
             </Text>
-            <Text style={styles.stockHint}>Change stock with Stock in / Stock out (coming next sprint).</Text>
+            <Pressable
+              onPress={() => navigation.navigate('Stock', { id })}
+              style={({ pressed }) => [styles.stockButton, pressed && styles.pressed]}
+            >
+              <Text style={styles.stockButtonText}>Stock in / out</Text>
+            </Pressable>
           </View>
         ) : (
           <FormField
@@ -283,7 +307,15 @@ const styles = StyleSheet.create({
   },
   stockLabel: { fontSize: fontSize.small, fontWeight: '600', color: colors.text },
   stockValue: { fontSize: fontSize.heading, fontWeight: '700', color: colors.text, marginVertical: spacing.xs },
-  stockHint: { fontSize: fontSize.small, color: colors.muted },
+  stockButton: {
+    borderWidth: 1,
+    borderColor: colors.primary,
+    borderRadius: 8,
+    paddingVertical: 10,
+    alignItems: 'center',
+    marginTop: spacing.sm,
+  },
+  stockButtonText: { color: colors.primary, fontWeight: '600', fontSize: fontSize.body },
   saveButton: {
     backgroundColor: colors.primary,
     borderRadius: 10,
