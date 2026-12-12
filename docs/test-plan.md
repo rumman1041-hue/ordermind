@@ -122,3 +122,5 @@ Screenshot:
 
 | 2026-12-12 | 3 | PhoneNumber unit tests | 15/15 pass | Mehreen |
 | 2026-12-12 | 3 | Customer API C1–C13 in Swagger | Pass | Mehreen |
+
+| 2026-12-12 | 3 | Customer list, detail and form screens U1–U12 on phone | Pass | Mehreen |
