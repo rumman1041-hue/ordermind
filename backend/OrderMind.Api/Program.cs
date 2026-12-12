@@ -1,6 +1,6 @@
 // File: backend/OrderMind.Api/Program.cs
 // The app's starting point: registers services, then sets up the request pipeline.
-
+using OrderMind.Infrastructure.Customers;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using OrderMind.Api.Common;
@@ -16,7 +16,7 @@ var builder = WebApplication.CreateBuilder(args);
 // Database (connection string comes from user secrets, never from Git)
 builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
-
+builder.Services.AddCustomersModule();
 // Which business is calling. TEMPORARY until JWT login exists.
 builder.Services.AddScoped<ICurrentUser, DevCurrentUser>();
 
