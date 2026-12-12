@@ -115,3 +115,5 @@ Screenshot:
 | 2026-12-12 | 1 | HashTable unit tests (`dotnet test`) | 12/12 pass | Mehreen |
 
 | 2026-12-12 | 2 | Linear/binary search and merge/quick sort unit tests | 30/30 pass | Mehreen |
+
+| 2026-12-12 | 2 | Product API P1–P10 in Swagger | Pass | Mehreen |

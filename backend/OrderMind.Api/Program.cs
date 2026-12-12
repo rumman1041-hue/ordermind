@@ -1,25 +1,59 @@
+// File: backend/OrderMind.Api/Program.cs
+// The app's starting point: registers services, then sets up the request pipeline.
+
+using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+using OrderMind.Api.Common;
+using OrderMind.Core.Common;
+using OrderMind.Core.DTOs.Common;
+using OrderMind.Infrastructure.Data;
+using OrderMind.Infrastructure.Products;
+
 var builder = WebApplication.CreateBuilder(args);
-builder.Services.AddDbContext<OrderMind.Infrastructure.Data.AppDbContext>(options =>
+
+// ---------- Services ----------
+
+// Database (connection string comes from user secrets, never from Git)
+builder.Services.AddDbContext<AppDbContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("Default")));
 
-// Add services to the container.
+// Which business is calling. TEMPORARY until JWT login exists.
+builder.Services.AddScoped<ICurrentUser, DevCurrentUser>();
 
-builder.Services.AddControllers();
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
+// Modules (each in its own file)
+builder.Services.AddProductsModule();
+
+// Controllers. Bad JSON (e.g. "price": "abc") also returns the project's error format.
+builder.Services.AddControllers()
+    .ConfigureApiBehaviorOptions(options =>
+    {
+        options.InvalidModelStateResponseFactory = context =>
+        {
+            var details = new Dictionary<string, string[]>();
+            foreach (var entry in context.ModelState)
+            {
+                if (entry.Value.Errors.Count > 0)
+                    details[entry.Key] = entry.Value.Errors.Select(e => e.ErrorMessage).ToArray();
+            }
+            return new BadRequestObjectResult(new ErrorResponse("Invalid input.", details));
+        };
+    });
+
+// Swagger: a web page to try every endpoint
+builder.Services.AddEndpointsApiExplorer();
+builder.Services.AddSwaggerGen();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
+// ---------- Request pipeline (order matters) ----------
+
+app.UseMiddleware<ErrorHandlingMiddleware>();   // first, so it catches errors from everything after it
+
 if (app.Environment.IsDevelopment())
 {
-    app.MapOpenApi();
+    app.UseSwagger();
+    app.UseSwaggerUI();
 }
-
-app.UseHttpsRedirection();
-
-app.UseAuthorization();
 
 app.MapControllers();
 

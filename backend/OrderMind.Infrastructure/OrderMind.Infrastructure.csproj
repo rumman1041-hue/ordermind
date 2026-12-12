@@ -2,6 +2,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\OrderMind.Core\OrderMind.Core.csproj" />
+    <ProjectReference Include="..\OrderMind.Dsa\OrderMind.Dsa.csproj" />
   </ItemGroup>
 
   <ItemGroup>
