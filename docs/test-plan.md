@@ -106,3 +106,9 @@ Actual:
 Phone / build:
 Screenshot:
 ```
+## 7. Results log
+
+| Date | Sprint | What was tested | Result | By |
+|---|---|---|---|---|
+| 2026-12-12 | 1 | Products, StockMovements, Customers tables: insert, negative stock rejected, duplicate phone rejected (SSMS) | Pass | Mehreen |
+| 2026-12-12 | 1 | HashTable unit tests (`dotnet test`) | 12/12 pass | Mehreen |
