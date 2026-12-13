@@ -128,3 +128,4 @@ Screenshot:
 | 2026-12-13 | 4 | StockReportService database tests | 8/8 pass | Mehreen |
 | 2026-12-13 | 4 | Low-stock and movements H1–H6 in Swagger | Pass | Mehreen |
 | 2026-12-13 | 4 | Low-stock, restock and history screens W1–W9 on phone | Pass | Mehreen |
+| 2026-12-13 | 5 | Swagger documentation Q1–Q5 | Pass | Mehreen |

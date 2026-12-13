@@ -43,7 +43,13 @@ builder.Services.AddControllers()
 
 // Swagger: a web page to try every endpoint
 builder.Services.AddEndpointsApiExplorer();
-builder.Services.AddSwaggerGen();
+builder.Services.AddSwaggerGen(options =>
+{
+    // Show the /// comments (summaries, sample requests, responses) from the controllers.
+    string xmlFile = Path.Combine(AppContext.BaseDirectory, "OrderMind.Api.xml");
+    if (File.Exists(xmlFile))
+        options.IncludeXmlComments(xmlFile, includeControllerXmlComments: true);
+});
 
 var app = builder.Build();
 
