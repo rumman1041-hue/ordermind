@@ -106,38 +106,25 @@ Actual:
 Phone / build:
 Screenshot:
 ```
-
 ## 7. Results log
 
 | Date | Sprint | What was tested | Result | By |
 |---|---|---|---|---|
 | 2026-12-12 | 1 | Products, StockMovements, Customers tables: insert, negative stock rejected, duplicate phone rejected (SSMS) | Pass | Mehreen |
 | 2026-12-12 | 1 | HashTable unit tests (`dotnet test`) | 12/12 pass | Mehreen |
-
 | 2026-12-12 | 2 | Linear/binary search and merge/quick sort unit tests | 30/30 pass | Mehreen |
-
 | 2026-12-12 | 2 | Product API P1–P10 in Swagger | Pass | Mehreen |
-
 | 2026-12-12 | 2 | Product list and form screens S1–S11 on phone | Pass | Mehreen |
-
 | 2026-12-12 | 3 | PhoneNumber unit tests | 15/15 pass | Mehreen |
 | 2026-12-12 | 3 | Customer API C1–C13 in Swagger | Pass | Mehreen |
-
 | 2026-12-12 | 3 | Customer list, detail and form screens U1–U12 on phone | Pass | Mehreen |
-
 | 2026-12-12 | 3 | StockService database tests (transactions, rollback) | 11/11 pass | Mehreen |
 | 2026-12-12 | 3 | Stock in/out K1–K10 (Swagger, SSMS, phone) | Pass | Mehreen |
-
 | 2026-12-12 | 3 | InventoryService database tests (all-or-nothing, double confirm/cancel, joined transaction) | 16/16 pass | Mehreen |
 | 2026-12-12 | 3 | Deduct/Return D1–D6 in Swagger | Pass | Mehreen |
-
 | 2026-12-13 | 3 | ProductSearchIndex unit tests | 21/21 pass | Mehreen |
 | 2026-12-13 | 3 | Product lookup L1–L7 in Swagger + phone search | Pass | Mehreen |
-
 | 2026-12-13 | 4 | MinHeap unit tests | 13/13 pass | Mehreen |
 | 2026-12-13 | 4 | StockReportService database tests | 8/8 pass | Mehreen |
 | 2026-12-13 | 4 | Low-stock and movements H1–H6 in Swagger | Pass | Mehreen |
-
 | 2026-12-13 | 4 | Low-stock, restock and history screens W1–W9 on phone | Pass | Mehreen |
-
-| 2026-12-13 | 4 | End-to-end confirm/cancel via dev endpoints E1–E10 (Swagger + phone + ledger check) | Pass | Mehreen |
