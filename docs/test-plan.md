@@ -133,3 +133,5 @@ Screenshot:
 
 | 2026-12-13 | 3 | ProductSearchIndex unit tests | 21/21 pass | Mehreen |
 | 2026-12-13 | 3 | Product lookup L1–L7 in Swagger + phone search | Pass | Mehreen |
+
+| 2026-12-13 | 4 | MinHeap unit tests | 13/13 pass | Mehreen |
