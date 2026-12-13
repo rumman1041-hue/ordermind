@@ -139,3 +139,5 @@ Screenshot:
 | 2026-12-13 | 4 | Low-stock and movements H1–H6 in Swagger | Pass | Mehreen |
 
 | 2026-12-13 | 4 | Low-stock, restock and history screens W1–W9 on phone | Pass | Mehreen |
+
+| 2026-12-13 | 4 | End-to-end confirm/cancel via dev endpoints E1–E10 (Swagger + phone + ledger check) | Pass | Mehreen |
