@@ -130,3 +130,6 @@ Screenshot:
 
 | 2026-12-12 | 3 | InventoryService database tests (all-or-nothing, double confirm/cancel, joined transaction) | 16/16 pass | Mehreen |
 | 2026-12-12 | 3 | Deduct/Return D1–D6 in Swagger | Pass | Mehreen |
+
+| 2026-12-13 | 3 | ProductSearchIndex unit tests | 21/21 pass | Mehreen |
+| 2026-12-13 | 3 | Product lookup L1–L7 in Swagger + phone search | Pass | Mehreen |

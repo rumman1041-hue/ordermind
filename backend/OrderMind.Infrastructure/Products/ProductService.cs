@@ -1,7 +1,8 @@
 // File: backend/OrderMind.Infrastructure/Products/ProductService.cs
 // Owner: Mehreen
-// The "brain" of the products module: loads products, searches with the HashTable and
+// The "brain" of the products module: loads products, searches with the HashTable index and
 // linear search, sorts with quick sort + merge sort, pages, validates and saves.
+// UPDATED in Sprint 3 Part 5: search uses the shared ProductSearchIndex.
 
 using Microsoft.EntityFrameworkCore;
 using OrderMind.Core.Common;
@@ -60,6 +61,7 @@ public class ProductService : IProductService
         Product[] products = await _db.Products
             .AsNoTracking()
             .Where(p => p.BusinessId == _user.BusinessId && p.IsActive)
+            .OrderBy(p => p.Id)     // oldest first, so the first product keeps a shared alias
             .ToArrayAsync();
 
         // 3. Search, then sort.
@@ -70,7 +72,7 @@ public class ProductService : IProductService
         }
         else
         {
-            Product[] found = Search(products, Normalize(search));
+            Product[] found = Search(products, ProductSearchIndex.Normalize(search));
             // With a search and no sort, keep "best match first" order from Search().
             result = sortKey == null ? found : Sort(found, sortKey);
         }
@@ -82,34 +84,26 @@ public class ProductService : IProductService
 
         ProductDto[] items = new ProductDto[count];
         for (int i = 0; i < count; i++)
-            items[i] = ToDto(result[start + i]);
+            items[i] = ProductMapping.ToDto(result[start + i]);
 
         return new PagedResult<ProductDto>(items, total, page);
     }
 
-    // SEARCH: exact match through the HashTable (fast), then "contains" matches through
+    // SEARCH: exact match through the HashTable index (fast), then "contains" matches through
     // linear search. Exact match comes first, then the rest in name order.
+    // (key is already normalized: lower-case, trimmed, single spaces)
     private static Product[] Search(Product[] products, string key)
     {
-        // Build the HashTable: every name, SKU and alias (lower-case) points to its product.
-        var index = new HashTable<string, Product>(Math.Max(8, products.Length * 2));
-        foreach (Product p in products)
-        {
-            AddKey(index, Normalize(p.Name), p);
-            if (!string.IsNullOrWhiteSpace(p.Sku))
-                AddKey(index, Normalize(p.Sku), p);
-            foreach (string alias in p.GetAliasList())
-                AddKey(index, alias, p);
-        }
-
-        bool hasExact = index.TryGet(key, out Product exact);
+        // The shared index (ProductSearchIndex.cs) - the same one Momina's lookup uses.
+        var index = new ProductSearchIndex(products);
+        Product? exact = index.FindExact(key);
 
         // Everything else that CONTAINS the text ("che" finds "Cheeni").
         Product[] contains = Searching.LinearSearchAll(products,
-            p => !(hasExact && p.Id == exact.Id) && Matches(p, key));
+            p => (exact == null || p.Id != exact.Id) && ProductSearchIndex.ContainsKey(p, key));
         Product[] containsByName = Sorting.MergeSort(contains, ByName);
 
-        if (!hasExact)
+        if (exact == null)
             return containsByName;
 
         // Put the exact match in front.
@@ -118,24 +112,6 @@ public class ProductService : IProductService
         for (int i = 0; i < containsByName.Length; i++)
             result[i + 1] = containsByName[i];
         return result;
-    }
-
-    // If two products share a key, the first one keeps it.
-    private static void AddKey(HashTable<string, Product> index, string key, Product product)
-    {
-        if (key.Length > 0 && !index.Contains(key))
-            index.Add(key, product);
-    }
-
-    private static bool Matches(Product p, string key)
-    {
-        if (Normalize(p.Name).Contains(key)) return true;
-        if (p.Sku != null && Normalize(p.Sku).Contains(key)) return true;
-        foreach (string alias in p.GetAliasList())
-        {
-            if (alias.Contains(key)) return true;
-        }
-        return false;
     }
 
     // SORT: first quick sort by name (fast, stability not needed here), then, for price or
@@ -316,9 +292,6 @@ public class ProductService : IProductService
         return errors;
     }
 
-    // " Cheeni " -> "cheeni". Used for every search key, so case and spaces never matter.
-    private static string Normalize(string text) => text.Trim().ToLowerInvariant();
-
     private static string? CleanSku(string? sku)
     {
         if (string.IsNullOrWhiteSpace(sku)) return null;
@@ -332,7 +305,7 @@ public class ProductService : IProductService
 
         string[] cleaned = aliases
             .Where(a => !string.IsNullOrWhiteSpace(a))
-            .Select(a => a.Trim().ToLowerInvariant())
+            .Select(a => ProductSearchIndex.Normalize(a))   // "Cheeni  Sugar " -> "cheeni sugar"
             .Distinct()
             .ToArray();
 
@@ -345,20 +318,5 @@ public class ProductService : IProductService
             new Dictionary<string, string[]> { [field] = new[] { message } });
     }
 
-    // SQL Server gives dates back without "this is UTC", so we mark them as UTC.
-    // Then JSON shows them ending in "Z" (project rule: ISO 8601 UTC).
-    private static DateTime Utc(DateTime value) => DateTime.SpecifyKind(value, DateTimeKind.Utc);
-
-    private static ProductDto ToDto(Product p) => new(
-        p.Id,
-        p.Name,
-        p.Sku,
-        p.GetAliasList().ToArray(),
-        p.Unit,
-        p.Price,
-        p.StockQty,
-        p.MinStock,
-        p.StockQty <= p.MinStock,
-        Utc(p.CreatedAt),
-        Utc(p.UpdatedAt));
+    private static ProductDto ToDto(Product p) => ProductMapping.ToDto(p);
 }
