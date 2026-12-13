@@ -127,3 +127,6 @@ Screenshot:
 
 | 2026-12-12 | 3 | StockService database tests (transactions, rollback) | 11/11 pass | Mehreen |
 | 2026-12-12 | 3 | Stock in/out K1–K10 (Swagger, SSMS, phone) | Pass | Mehreen |
+
+| 2026-12-12 | 3 | InventoryService database tests (all-or-nothing, double confirm/cancel, joined transaction) | 16/16 pass | Mehreen |
+| 2026-12-12 | 3 | Deduct/Return D1–D6 in Swagger | Pass | Mehreen |

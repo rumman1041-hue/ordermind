@@ -1,6 +1,6 @@
 // File: backend/OrderMind.Infrastructure/Inventory/InventoryModule.cs
 // Owner: Mehreen
-// Stock in/out now; IInventoryService (Deduct / Return for orders) is added here in Part 4.
+// UPDATED in Sprint 3 Part 4: IInventoryService added.
 
 using Microsoft.Extensions.DependencyInjection;
 using OrderMind.Core.Services;
@@ -11,7 +11,8 @@ public static class InventoryModule
 {
     public static IServiceCollection AddInventoryModule(this IServiceCollection services)
     {
-        services.AddScoped<IStockService, StockService>();
+        services.AddScoped<IStockService, StockService>();          // stock in / out / adjust
+        services.AddScoped<IInventoryService, InventoryService>();  // order deduct / return
         return services;
     }
 }
