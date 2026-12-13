@@ -2,8 +2,10 @@
 // Owner: Mehreen
 // Stock in / Stock out / Count for one product.
 // Shows the stock AFTER the change before you save, so mistakes are easy to spot.
+// UPDATED in Sprint 4: can open on a chosen tab with a suggested quantity
+// (Restock from the Low-stock screen), and has a "History" button in the header.
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useLayoutEffect, useState } from 'react';
 import {
   ActivityIndicator,
   KeyboardAvoidingView,
@@ -27,16 +29,31 @@ const MODES = [
 ];
 
 export default function StockScreen({ route, navigation }) {
-  const { id } = route.params;
+  // mode and suggested are optional: Restock sends { mode: 'in', suggested: 8 }.
+  const { id, mode: startMode, suggested } = route.params;
 
   const [product, setProduct] = useState(null);
-  const [mode, setMode] = useState('in');
-  const [quantity, setQuantity] = useState('');
+  const [mode, setMode] = useState(startMode ?? 'in');
+  const [quantity, setQuantity] = useState(suggested ? String(suggested) : '');
   const [note, setNote] = useState('');
   const [errors, setErrors] = useState({});
   const [generalError, setGeneralError] = useState('');
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
+
+  // "History" in the header: this product's stock movements.
+  useLayoutEffect(() => {
+    navigation.setOptions({
+      headerRight: () => (
+        <Pressable
+          onPress={() => navigation.navigate('Movements', { id, name: product?.name })}
+          hitSlop={10}
+        >
+          <Text style={styles.headerButton}>History</Text>
+        </Pressable>
+      ),
+    });
+  }, [navigation, id, product]);
 
   useEffect(() => {
     let cancelled = false;
@@ -208,6 +225,7 @@ const styles = StyleSheet.create({
   screen: { flex: 1, backgroundColor: colors.background },
   content: { padding: spacing.lg, paddingBottom: spacing.xl * 2 },
   margin: { margin: spacing.lg },
+  headerButton: { color: colors.primaryText, fontSize: fontSize.body, fontWeight: '600' },
   spinner: { marginTop: spacing.xl },
   card: {
     backgroundColor: colors.card,
