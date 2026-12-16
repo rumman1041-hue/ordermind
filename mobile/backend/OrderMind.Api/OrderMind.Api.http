@@ -1,0 +1,6 @@
+@OrderMind.Api_HostAddress = http://localhost:5139
+
+GET {{OrderMind.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
