@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="OrderMind.Api/OrderMind.Api.csproj" />
+  <Project Path="OrderMind.Core/OrderMind.Core.csproj" />
+  <Project Path="OrderMind.Dsa/OrderMind.Dsa.csproj" />
+  <Project Path="OrderMind.Infrastructure/OrderMind.Infrastructure.csproj" />
+  <Project Path="OrderMind.Tests/OrderMind.Tests.csproj" />
+</Solution>

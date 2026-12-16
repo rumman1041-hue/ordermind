@@ -1,0 +1,111 @@
+// backend/OrderMind.Tests/TrieTests.cs
+using OrderMind.Dsa;
+using Xunit;
+
+namespace OrderMind.Tests;
+
+public sealed class TrieTests
+{
+    [Fact]
+    public void StartsWith_EmptyOrWhitespacePrefix_ReturnsEmpty()
+    {
+        var trie = new Trie();
+        trie.Insert("Sugar");
+
+        Assert.Empty(trie.StartsWith("", 5));
+        Assert.Empty(trie.StartsWith("   ", 5));
+    }
+
+    [Fact]
+    public void StartsWith_NoMatchingPrefix_ReturnsEmpty()
+    {
+        var trie = new Trie();
+        trie.Insert("Sugar");
+        trie.Insert("Rice");
+
+        Assert.Empty(trie.StartsWith("xyz", 5));
+    }
+
+    [Fact]
+    public void StartsWith_ExactSingleMatch_ReturnsWord()
+    {
+        var trie = new Trie();
+        trie.Insert("Rice");
+
+        string[] matches = trie.StartsWith("rice", 5);
+
+        Assert.Single(matches);
+        Assert.Equal("rice", matches[0]);
+    }
+
+    [Fact]
+    public void StartsWith_SharedPrefixMultipleWords_ReturnsAllMatches()
+    {
+        var trie = new Trie();
+        trie.Insert("Tea");
+        trie.Insert("Team");
+        trie.Insert("Teapot");
+
+        string[] matches = trie.StartsWith("te", 10);
+
+        Assert.Equal(3, matches.Length);
+        Assert.Contains("tea", matches);
+        Assert.Contains("team", matches);
+        Assert.Contains("teapot", matches);
+    }
+
+    [Fact]
+    public void StartsWith_RespectsMaxResultsLimit()
+    {
+        var trie = new Trie();
+        trie.Insert("Oil 1L");
+        trie.Insert("Oil 2L");
+        trie.Insert("Oil 5L");
+        trie.Insert("Oil Tin");
+        trie.Insert("Oil Pouch");
+
+        string[] matches = trie.StartsWith("oil", 3);
+
+        Assert.Equal(3, matches.Length);
+    }
+
+    [Fact]
+    public void StartsWith_CaseInsensitiveSearch_FindsMatches()
+    {
+        var trie = new Trie();
+        trie.Insert("Dalda Ghee");
+
+        string[] matches = trie.StartsWith("DAL", 5);
+
+        Assert.Single(matches);
+        Assert.Equal("dalda ghee", matches[0]);
+    }
+
+    [Fact]
+    public void StartsWith_PrefixIsAlsoCompleteWord_ReturnsBoth()
+    {
+        var trie = new Trie();
+        trie.Insert("Soap");
+        trie.Insert("Soap Bar");
+
+        string[] matches = trie.StartsWith("soap", 5);
+
+        Assert.Equal(2, matches.Length);
+        Assert.Contains("soap", matches);
+        Assert.Contains("soap bar", matches);
+    }
+
+    [Fact]
+    public void Insert_DuplicateWordsAndSpaces_DoesNotDuplicateResults()
+    {
+        var trie = new Trie();
+        trie.Insert("Surf Excel");
+        trie.Insert("surf excel");
+        trie.Insert("  SURF EXCEL  ");
+
+        string[] matches = trie.StartsWith("surf", 5);
+
+        Assert.Single(matches);
+        Assert.Equal("surf excel", matches[0]);
+    }
+}

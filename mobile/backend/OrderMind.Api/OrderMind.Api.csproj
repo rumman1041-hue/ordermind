@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <ItemGroup>
+    <ProjectReference Include="..\OrderMind.Core\OrderMind.Core.csproj" />
+    <ProjectReference Include="..\OrderMind.Infrastructure\OrderMind.Infrastructure.csproj" />
+    <ProjectReference Include="..\OrderMind.Dsa\OrderMind.Dsa.csproj" />
+  </ItemGroup>
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+</Project>
