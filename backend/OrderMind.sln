@@ -1,0 +1,46 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderMind.Api", "OrderMind.Api\OrderMind.Api.csproj", "{6B2E50C4-59AA-4911-88E8-931B5936CB98}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderMind.Core", "OrderMind.Core\OrderMind.Core.csproj", "{0EBB7E27-1182-4F10-8F87-6496CF39A8B0}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderMind.Infrastructure", "OrderMind.Infrastructure\OrderMind.Infrastructure.csproj", "{E52FC829-FE6F-4113-8D17-2567C488CDCA}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderMind.Dsa", "OrderMind.Dsa\OrderMind.Dsa.csproj", "{37CE1D75-878A-40D9-9843-3D9157C158E8}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OrderMind.Tests", "OrderMind.Tests\OrderMind.Tests.csproj", "{535DD6BE-EA7B-4A22-9425-953D2B53992A}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{6B2E50C4-59AA-4911-88E8-931B5936CB98}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{6B2E50C4-59AA-4911-88E8-931B5936CB98}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{6B2E50C4-59AA-4911-88E8-931B5936CB98}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{6B2E50C4-59AA-4911-88E8-931B5936CB98}.Release|Any CPU.Build.0 = Release|Any CPU
+		{0EBB7E27-1182-4F10-8F87-6496CF39A8B0}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{0EBB7E27-1182-4F10-8F87-6496CF39A8B0}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{0EBB7E27-1182-4F10-8F87-6496CF39A8B0}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{0EBB7E27-1182-4F10-8F87-6496CF39A8B0}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E52FC829-FE6F-4113-8D17-2567C488CDCA}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E52FC829-FE6F-4113-8D17-2567C488CDCA}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E52FC829-FE6F-4113-8D17-2567C488CDCA}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E52FC829-FE6F-4113-8D17-2567C488CDCA}.Release|Any CPU.Build.0 = Release|Any CPU
+		{37CE1D75-878A-40D9-9843-3D9157C158E8}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{37CE1D75-878A-40D9-9843-3D9157C158E8}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{37CE1D75-878A-40D9-9843-3D9157C158E8}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{37CE1D75-878A-40D9-9843-3D9157C158E8}.Release|Any CPU.Build.0 = Release|Any CPU
+		{535DD6BE-EA7B-4A22-9425-953D2B53992A}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{535DD6BE-EA7B-4A22-9425-953D2B53992A}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{535DD6BE-EA7B-4A22-9425-953D2B53992A}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{535DD6BE-EA7B-4A22-9425-953D2B53992A}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

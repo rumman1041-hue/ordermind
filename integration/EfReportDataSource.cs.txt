@@ -1,0 +1,89 @@
+// =====================================================================================================
+// INTEGRATION TEMPLATE (not compiled). Use it when Abeera's Orders/OrderItems and Mehreen's Products/Customers
+// are merged into develop:
+//   1. Copy this file to backend/OrderMind.Infrastructure/Reports/EfReportDataSource.cs
+//   2. Fix the lines marked ADAPT so they match the real entity names / property types.
+//   3. In ReportsModule.cs and RoutesModule.cs replace  EmptyReportDataSource -> EfReportDataSource
+//      and EmptyRouteDataSource -> EfRouteDataSource.
+//   4. dotnet build, dotnet test, and try /api/reports/summary in Swagger.
+// It was written from the table list in the build plan (Orders, OrderItems, Products, Customers, OrderStatusHistory).
+// =====================================================================================================
+using Microsoft.EntityFrameworkCore;
+using OrderMind.Core.Interfaces;
+using OrderMind.Infrastructure.Data;
+
+namespace OrderMind.Infrastructure.Reports;
+
+public class EfReportDataSource : IReportDataSource
+{
+    private readonly AppDbContext _db;
+
+    public EfReportDataSource(AppDbContext db)
+    {
+        _db = db;
+    }
+
+    public async Task<IReadOnlyList<OrderSaleRecord>> GetOrdersAsync(int businessId, DateTime fromUtc, DateTime toUtc)
+    {
+        var rows = await _db.Orders                                   // ADAPT: DbSet name
+            .Where(o => o.BusinessId == businessId && o.CreatedAt >= fromUtc && o.CreatedAt < toUtc)
+            .Select(o => new { o.CreatedAt, o.Total, o.Status })
+            .ToListAsync();
+
+        // Status.ToString() works whether Status is a string or an enum ("Pending", "Shipped", ...).
+        return rows.Select(r => new OrderSaleRecord(r.CreatedAt, r.Total, r.Status.ToString())).ToList();
+    }
+
+    public async Task<IReadOnlyList<ProductSaleRecord>> GetProductSalesAsync(int businessId, DateTime fromUtc, DateTime toUtc)
+    {
+        var rows = await (
+            from item in _db.OrderItems                               // ADAPT: DbSet names
+            join order in _db.Orders on item.OrderId equals order.Id
+            join product in _db.Products on item.ProductId equals product.Id
+            where order.BusinessId == businessId
+                  && order.CreatedAt >= fromUtc && order.CreatedAt < toUtc
+                  && order.Status != OrderStatus.Cancelled            // ADAPT: enum OrderStatus.Cancelled, or the string "Cancelled"
+            select new { product.Id, product.Name, item.Quantity, item.LineTotal }
+        ).ToListAsync();
+
+        return rows
+            .GroupBy(r => new { r.Id, r.Name })
+            .Select(g => new ProductSaleRecord(g.Key.Id, g.Key.Name, g.Sum(x => (decimal)x.Quantity), g.Sum(x => x.LineTotal)))
+            .ToList();
+    }
+
+    public async Task<int> GetLowStockCountAsync(int businessId)
+    {
+        return await _db.Products.CountAsync(p =>                    // ADAPT: IsActive may not exist
+            p.BusinessId == businessId && p.IsActive && p.StockQty < p.MinStock);
+    }
+}
+
+public class EfRouteDataSource : IRouteDataSource
+{
+    private readonly AppDbContext _db;
+
+    public EfRouteDataSource(AppDbContext db)
+    {
+        _db = db;
+    }
+
+    public async Task<IReadOnlyDictionary<int, int>> GetShippedOrdersByAreaAsync(int businessId, DateTime fromUtc, DateTime toUtc)
+    {
+        // Orders that are Shipped right now AND were moved to Shipped today (per the status history).
+        var rows = await (
+            from order in _db.Orders
+            join customer in _db.Customers on order.CustomerId equals customer.Id
+            where order.BusinessId == businessId
+                  && order.Status == OrderStatus.Shipped              // ADAPT: enum or "Shipped"
+                  && customer.AreaId != null
+                  && _db.OrderStatusHistory.Any(h =>                  // ADAPT: DbSet name; remove this Any(...) block if you
+                         h.OrderId == order.Id                        //        simply want "all currently Shipped orders"
+                         && h.ToStatus == OrderStatus.Shipped
+                         && h.ChangedAt >= fromUtc && h.ChangedAt < toUtc)
+            select customer.AreaId!.Value
+        ).ToListAsync();
+
+        return rows.GroupBy(areaId => areaId).ToDictionary(g => g.Key, g => g.Count());
+    }
+}

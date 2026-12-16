@@ -1,0 +1,42 @@
+# ---------- .NET ----------
+bin/
+obj/
+*.user
+*.suo
+.vs/
+*.log
+TestResults/
+*.dbmdl
+*.mdf
+*.ldf
+publish/
+
+# ---------- Secrets (never commit) ----------
+appsettings.Production.json
+appsettings.Local.json
+secrets.json
+.env
+.env.*
+!.env.example
+
+# ---------- Node / Expo ----------
+node_modules/
+.expo/
+.expo-shared/
+dist/
+web-build/
+npm-debug.*
+yarn-error.log
+*.jks
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.orig.*
+
+# ---------- Editors / OS ----------
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
